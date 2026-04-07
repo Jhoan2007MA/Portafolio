@@ -40,6 +40,10 @@
     <!-- Inicio / Hero -->
     <section id="home" class="hero-section">
         <div class="hero-content">
+            <div class="profile-img-container hover-lift">
+                <!-- Reemplaza el src con la ruta de tu foto (ejemplo: 'img/perfil.jpg') -->
+                <img src="img/WhatsApp Image 2026-04-07 at 3.13.31 PM.jpeg" alt="Henry Jhoan Duran Peña" id="profile-img">
+            </div>
             <p class="greeting" data-i18n="hero_greeting">Hola, soy</p>
             <h1 class="name">Henry Jhoan Duran Peña</h1>
             <h2 class="title" id="typewriter-text"></h2>
@@ -124,6 +128,22 @@
                 <i class="fas fa-robot skill-icon"></i>
                 <p data-i18n="skill_chatbots">Automatización & Chatbots</p>
             </div>
+            <div class="skill-category glass-card flex-center">
+                <i class="fab fa-js skill-icon"></i>
+                <p>JavaScript</p>
+            </div>
+            <div class="skill-category glass-card flex-center">
+                <i class="fab fa-html5 skill-icon"></i>
+                <p>HTML / CSS</p>
+            </div>
+            <div class="skill-category glass-card flex-center">
+                <i class="fas fa-database skill-icon"></i>
+                <p>MySQL</p>
+            </div>
+            <div class="skill-category glass-card flex-center">
+                <i class="fab fa-microsoft skill-icon"></i>
+                <p>.NET</p>
+            </div>
         </div>
         
         <h3 class="subsection-title" data-i18n="skills_soft_title">Competencias transversales</h3>
@@ -168,6 +188,14 @@
                 <p class="project-desc" data-i18n="proj3_desc">
                     Creación y desarrollo de un agente de inteligencia artificial personalizado. Uso de chatbots para vincularlo dinámicamente con distintas aplicaciones, automatizando integraciones complejas.
                 </p>
+            </div>
+        </div>
+
+        <h3 class="subsection-title mt-4" data-i18n="github_projects_title" style="margin-top: 4rem;">Proyectos de GitHub</h3>
+        <div id="github-projects" class="projects-grid mt-4">
+            <!-- Los repositorios de GitHub se cargarán aquí dinámicamente usando JS -->
+            <div style="text-align: center; grid-column: 1 / -1; color: var(--text-muted);" data-i18n="loading_github">
+                Cargando repositorios desde GitHub...
             </div>
         </div>
     </section>

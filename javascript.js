@@ -41,6 +41,10 @@ const translations = {
         proj2_desc: "Aplicación tipo librería donde el usuario lleva un control mediante un menú para almacenar libros, música preferida, artistas y películas. Funcionalidades CRUD completas (editar, eliminar, cambiar).",
         proj3_title: "Automatización N8n",
         proj3_desc: "Creación y desarrollo de un agente de inteligencia artificial personalizado. Uso de chatbots para vincularlo dinámicamente con distintas aplicaciones, automatizando integraciones complejas.",
+        github_projects_title: "Proyectos de GitHub",
+        loading_github: "Cargando repositorios desde GitHub...",
+        error_github: "No se pudieron cargar los proyectos.",
+        view_repo: "Ver Repositorio",
         contact_title: "Ponte en Contacto",
         contact_msg: "¿Estás interesado en trabajar juntos o tienes alguna pregunta? ¡Escríbeme!",
         contact_btn: "Enviar Mensaje",
@@ -88,6 +92,10 @@ const translations = {
         proj2_desc: "Library-type app where the user keeps track via menu to store books, favorite music, artists and movies. Full CRUD features (edit, delete, change).",
         proj3_title: "N8n Automation",
         proj3_desc: "Creation and development of a custom AI agent. Chatbot usages to link dynamically with different applications, automating complex integrations.",
+        github_projects_title: "GitHub Projects",
+        loading_github: "Loading repositories from GitHub...",
+        error_github: "Could not load projects.",
+        view_repo: "View Repository",
         contact_title: "Get In Touch",
         contact_msg: "Are you interested in working together or have any questions? Message me!",
         contact_btn: "Send Message",
@@ -364,8 +372,60 @@ function connectParticles() {
     }
 }
 
+// ----------------------------------------------------
+// FETCH GITHUB PROJECTS
+// ----------------------------------------------------
+async function fetchGitHubProjects() {
+    const githubProjectsContainer = document.getElementById('github-projects');
+    if (!githubProjectsContainer) return;
+
+    try {
+        const response = await fetch('https://api.github.com/users/Jhoan2007MA/repos?sort=updated&per_page=6');
+        if (!response.ok) throw new Error('Network response was not ok');
+        
+        const repos = await response.json();
+        
+        githubProjectsContainer.innerHTML = '';
+
+        if (repos.length === 0) {
+            githubProjectsContainer.innerHTML = `<div style="text-align: center; grid-column: 1 / -1; color: var(--text-muted);" data-i18n="error_github">${translations[codeLang].error_github}</div>`;
+            return;
+        }
+
+        repos.forEach(repo => {
+            if(repo.fork) return; 
+
+            const div = document.createElement('div');
+            div.className = 'project-card glass-card hover-lift';
+            div.style.display = 'flex';
+            div.style.flexDirection = 'column';
+            
+            const title = repo.name.replace(/-/g, ' ').toUpperCase();
+            const desc = repo.description || (codeLang === 'es' ? 'Sin descripción disponible.' : 'No description available.');
+            const language = repo.language || 'Code';
+
+            div.innerHTML = `
+                <i class="fab fa-github project-icon"></i>
+                <h3 style="font-size: 1.2rem; min-height: 2.5rem;">${title}</h3>
+                <h4 class="project-org">${language}</h4>
+                <p class="project-desc">${desc}</p>
+                <div style="margin-top: auto; text-align: left; padding-top: 1rem;">
+                    <a href="${repo.html_url}" target="_blank" class="btn primary-btn" style="padding: 0.5rem 1rem; font-size: 0.85rem;" data-i18n="view_repo">${translations[codeLang].view_repo}</a>
+                </div>
+            `;
+            
+            githubProjectsContainer.appendChild(div);
+        });
+
+    } catch (error) {
+        console.error('Error fetching GitHub repos:', error);
+        githubProjectsContainer.innerHTML = `<div style="text-align: center; grid-column: 1 / -1; color: var(--text-muted);" data-i18n="error_github">${translations[codeLang].error_github}</div>`;
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     typeWriter();
     initParticles();
     animateParticles();
+    fetchGitHubProjects();
 });
