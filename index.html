@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Henry Jhoan Duran Peña | Portafolio</title>
+    <!-- Google Fonts: Inter para modernidad profesional -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fondo dinámico (Partículas) -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navegación -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">HJ.</a>
+            <ul class="nav-links">
+                <li><a href="#home" data-i18n="nav_home">Inicio</a></li>
+                <li><a href="#about" data-i18n="nav_about">Sobre Mí</a></li>
+                <li><a href="#skills" data-i18n="nav_skills">Habilidades</a></li>
+                <li><a href="#projects" data-i18n="nav_projects">Proyectos</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="lang-toggle" class="lang-toggle">EN</button>
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Inicio / Hero -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <p class="greeting" data-i18n="hero_greeting">Hola, soy</p>
+            <h1 class="name">Henry Jhoan Duran Peña</h1>
+            <h2 class="title" id="typewriter-text"></h2>
+            <p class="hero-description" data-i18n="hero_desc">
+                Apasionado por la Inteligencia Artificial y la programación, enfocado en solucionar problemas aportando soluciones modernas e interactuando con las nuevas tecnologías.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn primary-btn" data-i18n="hero_btn_projects">Ver Proyectos</a>
+                <a href="#contact" class="btn secondary-btn" data-i18n="hero_btn_contact">Contactar</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="tech-card">
+                <div class="card-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="card-code">
+                    <p><span class="keyword">const</span> <span class="variable">developer</span> = {</p>
+                    <p class="indent" data-i18n="code_name">nombre: <span class="string">"Henry"</span>,</p>
+                    <p class="indent" data-i18n="code_profile">perfil: <span class="string">"Junior Dev"</span>,</p>
+                    <p class="indent" data-i18n="code_skills">aptitudes: [ <span class="string">"IA"</span>, <span class="string">"Python"</span>, <span class="string">"Web"</span> ]</p>
+                    <p>};</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section id="about" class="about-section hidden">
+        <h2 class="section-title" data-i18n="about_title">Sobre Mí</h2>
+        <div class="about-grid">
+            <div class="about-text glass-card">
+                <h3 data-i18n="about_profile_title">Perfil Profesional</h3>
+                <p data-i18n="about_p1">
+                    Apasionado por la Inteligencia artificial y la programación, con experiencia en lenguajes de programación, como tambien en uso de la automatización de chatbots, enfocado en ampliar mis conocimientos y en mi crecimiento como profesional y personal. 
+                </p>
+                <p data-i18n="about_p2">
+                    Dispongo de habilidades para solucionar problemas, aprendizaje rapido y liderazgo para llevar a cabo un buen desarrollo.
+                </p>
+            </div>
+            <div class="about-timeline glass-card">
+                <h3 data-i18n="about_edu_title">Formación Escolarizada</h3>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h4 data-i18n="edu_web">Desarrollo Web</h4>
+                    <p>Campuslands, Floridablanca <span data-i18n="edu_web_status">(En proceso)</span></p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h4 data-i18n="edu_school">Bachiller</h4>
+                    <p>Colegioinstituto Promoción Social <span>(2024)</span></p>
+                </div>
+                
+                <h3 class="mt-4" data-i18n="about_lang_title">Idiomas</h3>
+                <div class="language-item">
+                    <p data-i18n="lang_en"><strong>Inglés:</strong> Nivel A2</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="skills" class="skills-section hidden">
+        <h2 class="section-title" data-i18n="skills_title">Habilidades Técnicas y Blandas</h2>
+        <div class="skills-grid">
+            <!-- Técnicas -->
+            <div class="skill-category glass-card flex-center">
+                <i class="fab fa-python skill-icon"></i>
+                <p>Python</p>
+            </div>
+            <div class="skill-category glass-card flex-center">
+                <i class="fab fa-git-alt skill-icon"></i>
+                <p>Git</p>
+            </div>
+            <div class="skill-category glass-card flex-center">
+                <i class="fas fa-brain skill-icon"></i>
+                <p data-i18n="skill_ai">Inteligencia Artificial</p>
+            </div>
+            <div class="skill-category glass-card flex-center">
+                <i class="fas fa-robot skill-icon"></i>
+                <p data-i18n="skill_chatbots">Automatización & Chatbots</p>
+            </div>
+        </div>
+        
+        <h3 class="subsection-title" data-i18n="skills_soft_title">Competencias transversales</h3>
+        <div class="competences-list glass-card">
+            <span class="tag" data-i18n="tag_leadership">Liderazgo</span>
+            <span class="tag" data-i18n="tag_creativity">Creatividad</span>
+            <span class="tag" data-i18n="tag_empathy">Empatía</span>
+            <span class="tag" data-i18n="tag_discipline">Disciplina</span>
+            <span class="tag" data-i18n="tag_patience">Paciencia</span>
+            <span class="tag" data-i18n="tag_proactivity">Proactividad</span>
+            <span class="tag" data-i18n="tag_communication">Comunicación</span>
+            <span class="tag" data-i18n="tag_adaptability">Adaptabilidad</span>
+        </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="projects" class="projects-section hidden">
+        <h2 class="section-title" data-i18n="projects_title">Experiencia y Proyectos</h2>
+        <div class="projects-grid">
+            <div class="project-card glass-card hover-lift">
+                <i class="fas fa-trophy project-icon"></i>
+                <h3>Liga Betplay</h3>
+                <h4 class="project-org">Campuslands</h4>
+                <p class="project-desc" data-i18n="proj1_desc">
+                    Desarrollo de una aplicación en base a la liga Betplay donde podemos ingresar equipos a competir, jugadores y cuerpo técnico. Incluye visualización de tabla de posiciones, partidos jugados, perdidos y empatados.
+                </p>
+            </div>
+            
+            <div class="project-card glass-card hover-lift">
+                <i class="fas fa-book-open project-icon"></i>
+                <h3 data-i18n="proj2_title">Librería</h3>
+                <h4 class="project-org">Campuslands</h4>
+                <p class="project-desc" data-i18n="proj2_desc">
+                    Aplicación tipo librería donde el usuario lleva un control mediante un menú para almacenar libros, música preferida, artistas y películas. Funcionalidades CRUD completas (editar, eliminar, cambiar).
+                </p>
+            </div>
+
+            <div class="project-card glass-card hover-lift">
+                <i class="fas fa-network-wired project-icon"></i>
+                <h3 data-i18n="proj3_title">Automatización N8n</h3>
+                <h4 class="project-org">Campuslands</h4>
+                <p class="project-desc" data-i18n="proj3_desc">
+                    Creación y desarrollo de un agente de inteligencia artificial personalizado. Uso de chatbots para vincularlo dinámicamente con distintas aplicaciones, automatizando integraciones complejas.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contact" class="contact-section hidden">
+        <h2 class="section-title" data-i18n="contact_title">Ponte en Contacto</h2>
+        <div class="contact-container glass-card">
+            <p data-i18n="contact_msg">¿Estás interesado en trabajar juntos o tienes alguna pregunta? ¡Escríbeme!</p>
+            <div class="contact-links">
+                <a href="https://github.com/Jhoan2007MA" target="_blank" class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+                <div class="contact-item">
+                    <i class="fas fa-id-card"></i>
+                    <span>ID: 1095799161</span>
+                </div>
+            </div>
+            <a href="mailto:jhoan@example.com" class="btn primary-btn mt-4" data-i18n="contact_btn">Enviar Mensaje</a>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footer">&copy; 2026 Henry Jhoan Duran Peña. Desarrollador Junior.</p>
+    </footer>
+
+    <!-- Volver Arriba -->
+    <a href="#home" id="back-to-top" class="back-to-top hidden">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
